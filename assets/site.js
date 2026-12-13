@@ -142,7 +142,7 @@
       : 'Boa! Agora é só entrar no grupo e mandar essa mesma mensagem por lá.');
     const a = document.createElement('a');
     a.className = 'botao';
-    a.href = LINK; a.target = '_blank'; a.rel = 'noopener';
+    a.href = LINK;
     a.innerHTML = '<svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar e pedir grátis</span>';
     r.append(a);
     por(r);
