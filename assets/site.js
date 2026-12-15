@@ -5,6 +5,20 @@
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const LINK = $('[data-cta]').href;
 
+  /* Menu das páginas: abre e fecha pelo botão, fecha com Esc ou clicando fora */
+  const menuBotao = $('.menu-botao'), menu = $('#menu');
+  if (menuBotao && menu) {
+    const abrir = sim => {
+      menuBotao.setAttribute('aria-expanded', sim);
+      menu.hidden = !sim;
+    };
+    menuBotao.addEventListener('click', () => abrir(menu.hidden));
+    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.topo-acoes')) abrir(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !menu.hidden) { abrir(false); menuBotao.focus(); }
+    });
+  }
+
   /* Chama "ao" toda vez que o elemento entra ou sai da tela */
   const observar = (els, ao, opcoes) => {
     const o = new IntersectionObserver(l => l.forEach(e => ao(e, o)), opcoes);

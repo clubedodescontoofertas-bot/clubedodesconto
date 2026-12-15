@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../assets/img/icone-180.png">
 <link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/estilo.css?v=5">
-<link rel="stylesheet" href="../assets/pets.css?v=4">
+<link rel="stylesheet" href="../assets/estilo.css?v=6">
+<link rel="stylesheet" href="../assets/pets.css?v=5">
 </head>
 <body>
 
@@ -34,7 +34,15 @@
 
 <header class="topo">
   <a href="#inicio" class="topo-logo"><img src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto"></a>
-  <a class="topo-entrar" href="https://chat.whatsapp.com/BmWOKC8cR9yGr6SZH9DzQ8?s=cl&amp;p=i&amp;iam=2"><svg aria-hidden="true"><use href="#zap"/></svg>Entrar grátis</a>
+  <div class="topo-acoes">
+    <a class="topo-entrar" href="https://chat.whatsapp.com/BmWOKC8cR9yGr6SZH9DzQ8?s=cl&amp;p=i&amp;iam=2"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar<span class="so-grande"> grátis</span></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-texto">Menu</span><span class="menu-icone" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="menu" id="menu" aria-label="Páginas do Clube do Desconto" hidden>
+      <a href="/"><img src="/assets/img/p-tv.webp" alt="" loading="lazy"><span><b>Geral</b><small>Ofertas de tudo, todo dia</small></span></a>
+      <a href="/perfumes/"><img src="/assets/img/perfumes/million.webp" alt="" loading="lazy"><span><b>Perfumes</b><small>Importados, árabes e nacionais</small></span></a>
+      <a href="/pets/" aria-current="page"><img src="/assets/img/pets/roupinha.webp" alt="" loading="lazy"><span><b>Pets</b><small>Ração, antipulgas e acessórios</small></span></a>
+    </nav>
+  </div>
 </header>
 
 <main id="conteudo">
@@ -207,6 +215,6 @@
 <a class="fixo" href="https://chat.whatsapp.com/BmWOKC8cR9yGr6SZH9DzQ8?s=cl&amp;p=i&amp;iam=2"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar no grupo grátis</span></a>
 
 <script src="../assets/medicao.js?v=4" defer></script>
-<script src="../assets/site.js?v=5" defer></script>
+<script src="../assets/site.js?v=6" defer></script>
 </body>
 </html>
