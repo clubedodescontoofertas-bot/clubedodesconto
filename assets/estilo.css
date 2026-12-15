@@ -429,3 +429,7 @@ html:not(.js) .menu-botao{display:none}
 /* no computador o site para de crescer depois de 1366 px de largura */
 :root{--vw:1vw}
 @media (min-width:981px){:root{--vw:min(1vw,13.66px)}}
+
+/* verde mais vivo nos botões, para destacar sobre o azul */
+:root{--verde:#00c853;--verde-escuro:#00b34a}
+.botao,.fixo,.pedidor-form button{text-shadow:0 1px 2px rgba(0,70,25,.3)}
