@@ -426,9 +426,22 @@ html:not(.js) .menu-botao{display:none}
   .topo-acoes{gap:6px}
 }
 
-/* no computador o site para de crescer depois de 1366 px de largura */
+/* No computador a página tem largura fixa de 1366 px, centralizada.
+   Em janelas menores ela diminui por igual (zoom calculado no <head>), sem mudar o desenho. */
 :root{--vw:1vw}
-@media (min-width:981px){:root{--vw:min(1vw,13.66px)}}
+html{overflow-x:clip}
+@media (min-width:981px){
+  :root{--vw:13.66px}
+  html.js body{width:1366px;margin-inline:auto;zoom:var(--escala,1)}
+  body{position:relative;overflow-x:visible}
+  /* o que passa da largura fixa (fundos coloridos, linhas, faixa) vai só até a borda da janela */
+  :root{--sobra:max(0px,calc(50vw - 683px))}
+  section{overflow-x:visible;overflow-y:clip;clip-path:inset(0 calc(-1 * var(--sobra)))}
+  .faixa{margin-inline:calc(-1 * var(--sobra))}
+  .peca::before,.final::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1 * var(--sobra));background:inherit}
+  .conversa::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:var(--sobra);background:var(--azul)}
+  .pattern{inset:-225px calc(-194px - var(--sobra))}
+}
 
 /* verde mais vivo nos botões, para destacar sobre o azul */
 :root{--verde:#00c853;--verde-escuro:#00b34a}
