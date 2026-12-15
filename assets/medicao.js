@@ -18,7 +18,7 @@
   fbq('set', 'autoConfig', false, PIXEL); /* não coleta sozinho textos e outros botões da página */
   fbq('init', PIXEL);
   fbq('track', 'PageView');
-  const pagina = perfumes ? 'perfumes' : 'principal';
+  const pagina = perfumes ? 'perfumes' : location.pathname.startsWith('/pets') ? 'pets' : 'principal';
 
   /* "Lead" conta uma vez por visita; "CliqueWhatsApp" conta todo clique e diz qual botão foi */
   let contou = false;
