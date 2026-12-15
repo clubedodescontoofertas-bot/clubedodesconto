@@ -95,7 +95,7 @@
   /* Celular acompanha o mouse */
   if (!parado && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const cel = $('.celular');
-    $('.abertura').addEventListener('pointermove', e => {
+    $('.conversa').addEventListener('pointermove', e => {
       cel.style.setProperty('--ry', `${(e.clientX / innerWidth - .5) * 22 - 4}deg`);
       cel.style.setProperty('--rx', `${(.5 - e.clientY / innerHeight) * 14}deg`);
     });

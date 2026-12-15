@@ -66,22 +66,25 @@ section{position:relative;overflow:clip}
 .topo-entrar:hover{transform:translateY(-2px)}
 
 /* abertura */
-.abertura{min-height:min(100svh,940px);display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;padding:110px var(--margem) 64px}
-.abertura-azul{position:absolute;inset:0 0 0 58%;background:var(--azul);border-top-left-radius:46% 62%;overflow:clip}
-.abertura-texto{position:relative;z-index:2;max-width:800px}
+.abertura{padding:clamp(110px,10vw,150px) var(--margem) clamp(56px,6vw,90px);text-align:center}
+.abertura-texto{position:relative;z-index:2;max-width:1000px;margin-inline:auto}
+.abertura h1{max-width:14em;margin-inline:auto}
 h1 i{font-style:normal;display:inline-block}
 .junto{white-space:nowrap}
-.abertura-sub{font-weight:600;font-size:clamp(1.15rem,1.05rem + .5vw,1.5rem);line-height:1.3;margin:.9em 0 .9em}
-.chamada{display:flex;flex-direction:column;align-items:flex-start;gap:1.15em}
-.chamada-nota strong{font-weight:900;color:#3c8a20}
+.abertura-sub{font-weight:600;font-size:clamp(1.15rem,1.05rem + .5vw,1.5rem);line-height:1.3;max-width:36em;margin:.9em auto}
+.chamada{display:flex;justify-content:center}
 .abertura-cena{position:relative;z-index:1;justify-self:center;perspective:1100px}
+/* por dentro do grupo: o celular com a conversa */
+.conversa{padding-block:clamp(80px,9vw,140px)}
+.conversa-azul{position:absolute;inset:0 0 0 56%;background:var(--azul);border-top-left-radius:46% 62%;overflow:clip}
+.conversa-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.conversa-texto p{max-width:30em;margin:1.2em 0 1.6em}
+.conversa+.lojas{margin-top:clamp(36px,5vw,64px)}
 /* carrossel de produtos: três voltas iguais, anda uma e recomeça sem emenda */
-.carrossel{--alto:150px;overflow:hidden;margin:0 0 1.5em;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.carrossel-trilho{display:flex;width:max-content;animation:correr 30s linear infinite}
+.carrossel{--alto:160px;overflow:hidden;margin:.6em calc(50% - 50vw) 1.6em;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.carrossel-trilho{display:flex;width:max-content;animation:correr 75s linear infinite}
 .carrossel-trilho div{display:flex;align-items:center;height:calc(var(--alto)*1.12);gap:calc(var(--alto)*.26);padding-right:calc(var(--alto)*.26)}
-.carrossel img{height:var(--alto);width:auto;max-width:none;filter:drop-shadow(0 7px 7px rgba(0,30,70,.2))}
-.carrossel .p-ar{height:calc(var(--alto)*.8)}
-.carrossel .p-tenis{height:calc(var(--alto)*.66)}
+.carrossel img{height:calc(var(--alto)*var(--f,1));width:auto;max-width:none;filter:drop-shadow(0 7px 7px rgba(0,30,70,.2))}
 .celular{width:300px;padding:9px;border-radius:46px;background:#1f2120;box-shadow:0 40px 70px -30px rgba(0,40,80,.55);transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,4deg)) rotate(2deg);transition:transform .5s var(--sai)}
 .celular-tela{height:580px;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;background:#f3efe8}
 .zap-topo{position:relative;z-index:1;display:flex;align-items:center;gap:10px;background:#fff;padding:18px 18px 12px;font-size:.98rem;line-height:1.15}
@@ -117,18 +120,14 @@ h1 i{font-style:normal;display:inline-block}
 /* entrada da abertura */
 @media (prefers-reduced-motion:no-preference){
   .js h1 i{animation:palavra .6s var(--sai) both}
-  .js .abertura-azul{animation:abre 1.3s var(--sai) both}
   .js .abertura-sub{animation:sobe .6s .15s var(--sai) both}
   .js .chamada{animation:pula .6s .2s var(--mola) both}
   .js .carrossel{animation:sobe .6s .2s var(--sai) both}
-  .js .abertura-cena{animation:telefone 1s .35s var(--sai) both}
 }
 
 @keyframes palavra{from{opacity:0;transform:translateY(.7em) rotate(5deg)}}
-@keyframes abre{from{transform:translateX(100%)}}
 @keyframes sobe{from{opacity:0;transform:translateY(28px)}}
 @keyframes pula{from{opacity:0;transform:scale(.8)}}
-@keyframes telefone{from{opacity:0;translate:0 120px;rotate:10deg}}
 
 /* faixa */
 .faixa{position:relative;background:var(--texto);color:#fff;overflow:hidden;padding:.85em 0;font-weight:900;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;line-height:1.2}
@@ -284,12 +283,15 @@ details[open]::details-content{height:auto}
 }
 
 @media (max-width:980px){
-  .abertura{grid-template-columns:minmax(0,1fr);padding:88px 0 0;min-height:0}
+  .abertura{padding:88px 0 44px;text-align:left}
   .abertura-texto{padding-inline:var(--margem);max-width:none}
-  .chamada{align-items:stretch;max-width:480px}
-  .chamada-nota{text-align:center;text-wrap:balance}
-  .abertura-azul{inset:auto 0 0;height:548px;border-radius:0;border-top-left-radius:62% 250px}
-  .abertura-cena{margin:104px 0 -70px}
+  .abertura h1,.abertura-sub{margin-inline:0}
+  .chamada{display:grid;max-width:480px}
+  .conversa{padding-bottom:0}
+  .conversa-grade{grid-template-columns:minmax(0,1fr)}
+  .conversa-texto .botao{width:100%;max-width:480px}
+  .conversa-azul{inset:auto 0 0;height:548px;border-radius:0;border-top-left-radius:62% 250px}
+  .abertura-cena{margin:56px 0 -70px}
   .selo{right:-38px;top:-76px;width:114px}
   .selo b{font-size:1.65rem}.selo span{font-size:1rem}
   .carrossel{--alto:104px;margin:0 calc(var(--margem)*-1) 1.1em}
