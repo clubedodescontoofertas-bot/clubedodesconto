@@ -21,7 +21,7 @@
   /* Preço caindo de 40,29 para 24,90 */
   const preco = $('[data-preco]');
   const real = v => v.toFixed(2).replace('.', ',');
-  if (!parado) {
+  if (!parado && preco) {
     preco.textContent = '40,29';
     observar([preco], (e, o) => {
       if (!e.isIntersecting) return;
@@ -38,22 +38,24 @@
 
   /* Vídeo da prateleira: só baixa e toca quando aparece */
   const video = $('video'), pausa = $('.pausa');
-  let pausadoPelaPessoa = parado;
-  const estado = () => {
-    pausa.classList.toggle('parado', video.paused);
-    pausa.setAttribute('aria-label', video.paused ? 'Tocar vídeo' : 'Pausar vídeo');
-  };
-  video.addEventListener('play', estado);
-  video.addEventListener('pause', estado);
-  pausa.addEventListener('click', () => {
-    pausadoPelaPessoa = !video.paused;
-    video.paused ? video.play().catch(estado) : video.pause();
-  });
-  estado();
-  observar([video], e => {
-    if (e.isIntersecting && !pausadoPelaPessoa) video.play().catch(estado);
-    else video.pause();
-  }, { threshold: .25 });
+  if (video && pausa) {
+    let pausadoPelaPessoa = parado;
+    const estado = () => {
+      pausa.classList.toggle('parado', video.paused);
+      pausa.setAttribute('aria-label', video.paused ? 'Tocar vídeo' : 'Pausar vídeo');
+    };
+    video.addEventListener('play', estado);
+    video.addEventListener('pause', estado);
+    pausa.addEventListener('click', () => {
+      pausadoPelaPessoa = !video.paused;
+      video.paused ? video.play().catch(estado) : video.pause();
+    });
+    estado();
+    observar([video], e => {
+      if (e.isIntersecting && !pausadoPelaPessoa) video.play().catch(estado);
+      else video.pause();
+    }, { threshold: .25 });
+  }
 
   /* Mensagem nova empurra a conversa para cima, como no WhatsApp */
   const empurrar = (lista, mostrar) => {
@@ -103,7 +105,7 @@
 
   /* Pedido: copia a mensagem da pessoa e leva para o grupo. Nada sai do navegador. */
   const form = $('.pedidor-form'), campo = $('#pedido'), conversa = $('.pedidor-conversa');
-  const exemplos = ['Air fryer até R$ 300', 'Tênis de corrida número 41', 'TV Samsung 55 até R$ 2.000', 'Fralda tamanho G', 'Notebook para estudar'];
+  const exemplos = form.dataset.exemplos ? JSON.parse(form.dataset.exemplos) : ['Air fryer até R$ 300', 'Tênis de corrida número 41', 'TV Samsung 55 até R$ 2.000', 'Fralda tamanho G', 'Notebook para estudar'];
   if (!parado) (async () => {
     let visivel = false;
     observar([form], e => { visivel = e.isIntersecting; });
@@ -150,19 +152,21 @@
 
   /* Nota em estrelas: copia o texto para a pessoa colar no grupo. O site não guarda nem exibe notas. */
   const nota = $('.nota'), estrelas = $('.estrelas');
-  nota.addEventListener('change', async e => {
-    const n = +e.target.value;
-    estrelas.classList.add('votou');
-    $$('label', estrelas).forEach((l, i) => {
-      l.classList.toggle('cheia', i < n);
-      if (i < n && !parado) l.animate([{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'none' }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,1.6,.4,1)', fill: 'backwards' });
+  if (nota) {
+    nota.addEventListener('change', async e => {
+      const n = +e.target.value;
+      estrelas.classList.add('votou');
+      $$('label', estrelas).forEach((l, i) => {
+        l.classList.toggle('cheia', i < n);
+        if (i < n && !parado) l.animate([{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'none' }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,1.6,.4,1)', fill: 'backwards' });
+      });
+      const copiou = await copiar(`Minha nota para o Clube do Desconto: ${'⭐'.repeat(n)}\nO que eu comprei: `);
+      $('.nota-texto').textContent = copiou
+        ? 'Obrigado! Sua nota foi copiada. Cole no grupo e conte o que você comprou.'
+        : 'Obrigado! Mande sua nota no grupo e conte o que você comprou.';
+      $('.botao', nota).hidden = false;
     });
-    const copiou = await copiar(`Minha nota para o Clube do Desconto: ${'⭐'.repeat(n)}\nO que eu comprei: `);
-    $('.nota-texto').textContent = copiou
-      ? 'Obrigado! Sua nota foi copiada. Cole no grupo e conte o que você comprou.'
-      : 'Obrigado! Mande sua nota no grupo e conte o que você comprou.';
-    $('.botao', nota).hidden = false;
-  });
+  }
 
   /* Linha dos passos se desenha com a rolagem */
   const trilha = $('.passos-trilha'), traco = $('.linha path');

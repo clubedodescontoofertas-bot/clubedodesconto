@@ -1,7 +1,9 @@
 /* Medição do anúncio (Pixel da Meta): visitas e cliques nos botões do WhatsApp.
    Sem o número do Pixel, nada é carregado nem enviado. */
 (() => {
-  const PIXEL = '2985705585096043';
+  /* cada página tem o seu Pixel: perfumes e site principal */
+  const perfumes = location.pathname.startsWith('/perfumes');
+  const PIXEL = perfumes ? '1143790378473658' : '2985705585096043';
   if (!PIXEL || !/(^|\.)clubedodesconto\.pro$/.test(location.hostname)) return;
 
   const f = window.fbq = window._fbq = function () {
@@ -16,6 +18,7 @@
   fbq('set', 'autoConfig', false, PIXEL); /* não coleta sozinho textos e outros botões da página */
   fbq('init', PIXEL);
   fbq('track', 'PageView');
+  const pagina = perfumes ? 'perfumes' : 'principal';
 
   /* "Lead" conta uma vez por visita; "CliqueWhatsApp" conta todo clique e diz qual botão foi */
   let contou = false;
@@ -24,7 +27,7 @@
     if (!a) return;
     const lugar = a.closest('.topo') ? 'topo' : a.closest('.abertura') ? 'inicio' : a.matches('.fixo') ? 'fixo'
       : a.closest('.final') ? 'final' : a.closest('.pedidor') ? 'pedido' : a.closest('.nota') ? 'nota' : 'meio';
-    if (!contou) { contou = true; fbq('track', 'Lead', { content_name: lugar }); }
-    fbq('trackCustom', 'CliqueWhatsApp', { botao: lugar });
+    if (!contou) { contou = true; fbq('track', 'Lead', { content_name: lugar, content_category: pagina }); }
+    fbq('trackCustom', 'CliqueWhatsApp', { botao: lugar, pagina });
   }, true);
 })();
