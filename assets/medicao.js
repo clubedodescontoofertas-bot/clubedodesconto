@@ -29,5 +29,9 @@
       : a.closest('.final') ? 'final' : a.closest('.pedidor') ? 'pedido' : a.closest('.nota') ? 'nota' : 'meio';
     if (!contou) { contou = true; fbq('track', 'Lead', { content_name: lugar, content_category: pagina }); }
     fbq('trackCustom', 'CliqueWhatsApp', { botao: lugar, pagina });
+    /* o link abre na mesma aba: espera um instante para os eventos saírem antes de a página fechar */
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    e.preventDefault();
+    setTimeout(() => { location.href = a.href; }, 400);
   }, true);
 })();
