@@ -1,9 +1,9 @@
 /* Medição do anúncio (Pixel da Meta): visitas e cliques nos botões do WhatsApp.
    Sem o número do Pixel, nada é carregado nem enviado. */
 (() => {
-  /* cada página tem o seu Pixel: perfumes e site principal */
-  const perfumes = location.pathname.startsWith('/perfumes');
-  const PIXEL = perfumes ? '1143790378473658' : '2985705585096043';
+  /* um só Pixel para todas as páginas; cada uma é separada pela URL
+     (conversões personalizadas "Lead Pets" e "Lead Perfumes") e pelo campo "pagina" */
+  const PIXEL = '2985705585096043';
   if (!PIXEL || !/(^|\.)clubedodesconto\.pro$/.test(location.hostname)) return;
 
   const f = window.fbq = window._fbq = function () {
@@ -18,7 +18,7 @@
   fbq('set', 'autoConfig', false, PIXEL); /* não coleta sozinho textos e outros botões da página */
   fbq('init', PIXEL);
   fbq('track', 'PageView');
-  const pagina = perfumes ? 'perfumes' : location.pathname.startsWith('/pets') ? 'pets' : 'principal';
+  const p = location.pathname, pagina = p.startsWith('/perfumes') ? 'perfumes' : p.startsWith('/pets') ? 'pets' : 'principal';
 
   /* "Lead" conta uma vez por visita; "CliqueWhatsApp" conta todo clique e diz qual botão foi */
   let contou = false;
