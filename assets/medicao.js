@@ -23,7 +23,7 @@
   /* "Lead" conta uma vez por visita; "CliqueWhatsApp" conta todo clique e diz qual botão foi */
   let contou = false;
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href*="chat.whatsapp.com"]');
+    const a = e.target.closest('a[href*="chat.whatsapp.com"], a[href*="buboflow.com.br/to/"]');
     if (!a) return;
     const lugar = a.closest('.topo') ? 'topo' : a.closest('.abertura') ? 'inicio' : a.matches('.fixo') ? 'fixo'
       : a.closest('.final') ? 'final' : a.closest('.pedidor') ? 'pedido' : a.closest('.nota') ? 'nota' : 'meio';
