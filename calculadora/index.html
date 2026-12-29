@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de BTUs | Clube do Desconto</title>
+<meta name="description" content="Descubra em 4 passos quantos BTUs o ar-condicionado do seu ambiente precisa ter e veja opções com a potência certa.">
+<link rel="canonical" href="https://clubedodesconto.pro/calculadora/">
+<meta name="theme-color" content="#05a3ff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://clubedodesconto.pro/calculadora/">
+<meta property="og:title" content="Calculadora de BTUs: qual ar-condicionado comprar?">
+<meta property="og:description" content="Responda 4 passos e descubra a potência certa para o seu ambiente.">
+<meta property="og:image" content="https://clubedodesconto.pro/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icone-180.png">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>(()=>{const d=document.documentElement,m=matchMedia('(min-width:981px)'),f=()=>d.style.setProperty('--escala',m.matches?Math.min(1,d.clientWidth/1366):1);d.classList.add('js');f();addEventListener('resize',f)})()</script>
+<link rel="stylesheet" href="../assets/estilo.css?v=9">
+<link rel="stylesheet" href="../assets/calculadora.css?v=5">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-direto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+  <symbol id="i-parcial" viewBox="0 0 24 24"><path d="M7.8 16a4.2 4.2 0 0 1 8.4 0M2.5 16h2.2M19.3 16h2.2M12 6.5v2.2M5.3 9.3l1.5 1.5M18.7 9.3l-1.5 1.5M5 20h14"/></symbol>
+  <symbol id="i-nenhum" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M9.5 14.5h5"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M4.8 20.2c.6-4 3.400-6 7.200-6s6.600 2 7.200 6"/></symbol>
+  <symbol id="i-janelas" viewBox="0 0 24 24"><rect x="4.500" y="3.500" width="15" height="17" rx="2"/><path d="M12 3.500v17M4.500 12h15"/></symbol>
+  <symbol id="i-tvs" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="12" rx="2"/><path d="M8.500 20.500h7"/></symbol>
+  <symbol id="i-pcs" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.800"/><path d="M2.500 19h19"/></symbol>
+  <symbol id="i-luzes" viewBox="0 0 24 24"><path d="M9 17.200c0-2.600-3.200-3.800-3.200-7.700a6.200 6.200 0 0 1 12.400 0c0 3.900-3.200 5.100-3.200 7.700zM9.800 20.800h4.400"/></symbol>
+  <symbol id="i-outros" viewBox="0 0 24 24"><rect x="6" y="2.800" width="12" height="18.400" rx="2.200"/><path d="M6 9.500h12M9 5.800v1.200M9 12.500v2.500"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="/" class="topo-logo"><img src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto, página inicial"></a>
+  <div class="topo-acoes">
+    <a class="topo-entrar" href="https://redirecionador.buboflow.com.br/to/clubedodesconto"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar<span class="so-grande"> grátis</span></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-texto">Menu</span><span class="menu-icone" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="menu" id="menu" aria-label="Páginas do Clube do Desconto" hidden>
+      <a href="/"><img src="/assets/img/p-tv.webp" alt="" loading="lazy"><span><b>Grupo VIP de ofertas</b><small>Ofertas de tudo, todo dia</small></span></a>
+      <a href="/calculadora/" aria-current="page"><img src="/assets/img/icone-ar.svg" alt="" loading="lazy"><span><b>Calculadora de BTUs</b><small>Descubra o ar-condicionado ideal</small></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="calc-secao" id="inicio">
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="calc-titulo">
+    <h1>Calculadora de BTUs</h1>
+    <p>Descubra em 4 passos a potência certa do <span class="junto">ar-condicionado</span> para o seu ambiente.</p>
+  </div>
+  <noscript><p class="calc-aviso">Para usar a calculadora, ative o JavaScript do navegador.</p></noscript>
+
+  <form class="calc" novalidate>
+    <!-- o ambiente visto de cima, que muda com as respostas -->
+    <div class="palco" aria-hidden="true">
+      <div class="sol"></div>
+      <div class="planta">
+        <div class="comodo">
+          <span class="medida medida-l"></span><span class="medida medida-c"></span>
+          <div class="ar"><i></i></div>
+          <svg class="vento" viewBox="0 0 120 60" preserveAspectRatio="none"><path pathLength="1" d="M22 4c-8 16 8 32 0 52"/><path pathLength="1" d="M60 4c-8 16 8 32 0 52"/><path pathLength="1" d="M98 4c-8 16 8 32 0 52"/></svg>
+          <div class="janelas"></div>
+          <div class="dentro"><b class="area"></b><div class="fichas"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="painel">
+      <ol class="progresso" aria-label="Etapas"></ol>
+
+      <fieldset class="etapa" data-etapa="1">
+        <legend tabindex="-1">Qual é o tamanho do ambiente?</legend>
+        <p class="etapa-dica">Use os botões ou digite a medida em metros.</p>
+        <div class="contadores">
+          <div class="contador" data-campo="largura" data-min="1" data-max="30" data-passo="0.5" data-rotulo="Largura (m)"></div>
+          <div class="contador" data-campo="comprimento" data-min="1" data-max="30" data-passo="0.5" data-rotulo="Comprimento (m)"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="2" hidden>
+        <legend tabindex="-1">Quanto sol bate no ambiente?</legend>
+        <p class="etapa-dica">Pense no horário mais quente do dia.</p>
+        <div class="sois">
+          <label><input type="radio" name="sol" value="direto"><svg aria-hidden="true"><use href="#i-direto"/></svg><span><b>Sol direto</b><small>Bate forte na parede ou na janela</small></span></label>
+          <label><input type="radio" name="sol" value="parcial"><svg aria-hidden="true"><use href="#i-parcial"/></svg><span><b>Sol parcial</b><small>Só em uma parte do dia</small></span></label>
+          <label><input type="radio" name="sol" value="nenhum"><svg aria-hidden="true"><use href="#i-nenhum"/></svg><span><b>Nenhum sol</b><small>Fica na sombra o dia todo</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="3" hidden>
+        <legend tabindex="-1">Quantas pessoas e janelas?</legend>
+        <p class="etapa-dica">Conte quem costuma ficar no ambiente ao mesmo tempo.</p>
+        <div class="contadores">
+          <div class="contador" data-campo="pessoas" data-min="1" data-max="50" data-rotulo="Pessoas"></div>
+          <div class="contador" data-campo="janelas" data-min="0" data-max="20" data-rotulo="Janelas"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa" data-etapa="4" hidden>
+        <legend tabindex="-1">Quais aparelhos ficam ligados?</legend>
+        <p class="etapa-dica">Eles também esquentam o ambiente. Se não tiver nenhum, deixe em zero.</p>
+        <div class="contadores">
+          <div class="contador" data-campo="tvs" data-min="0" data-max="20" data-rotulo="Televisores"></div>
+          <div class="contador" data-campo="pcs" data-min="0" data-max="50" data-rotulo="Computadores"></div>
+          <div class="contador" data-campo="luzes" data-min="0" data-max="50" data-rotulo="Lâmpadas"></div>
+          <div class="contador" data-campo="outros" data-min="0" data-max="20" data-rotulo="Outros"></div>
+        </div>
+      </fieldset>
+
+      <div class="resultado" hidden>
+        <p class="resultado-frase"></p>
+        <h2 class="resultado-numero" tabindex="-1"></h2>
+        <p class="resultado-nota"></p>
+      </div>
+
+      <p class="calc-erro" role="alert"></p>
+      <div class="calc-acoes">
+        <button class="calc-voltar" type="button">Voltar</button>
+        <button class="botao calc-seguir" type="submit">Próximo</button>
+        <a class="botao calc-ver" href="#opcoes" hidden>Ver opções</a>
+      </div>
+      <p class="calc-nota" hidden>O resultado é uma estimativa para ambientes residenciais com teto de até 3&nbsp;metros. Para cozinhas, comércios ou locais muito abertos, consulte um técnico.</p>
+    </div>
+  </form>
+</section>
+
+<section class="opcoes" id="opcoes" hidden>
+  <div class="opcoes-lista" hidden>
+    <h2>Opções recomendadas para você</h2>
+    <p class="opcoes-sub"></p>
+    <ul></ul>
+  </div>
+  <div class="opcoes-grupo">
+    <div><h3>Não achou o que queria?</h3><p>Peça no grupo o modelo que você quer. A gente procura o menor preço e o cupom para você.</p></div>
+    <a class="botao" href="https://redirecionador.buboflow.com.br/to/clubedodesconto"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar no grupo grátis</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <img loading="lazy" src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto">
+    <p class="rodape-lema">Feito para o seu bolso.</p>
+    <p><a href="/">Ver ofertas de todos os produtos</a></p>
+    <p>O Clube do Desconto divulga ofertas de lojas parceiras. Preço, estoque, pagamento e entrega são de responsabilidade de cada loja. As marcas citadas pertencem aos seus donos.</p>
+  </div>
+</footer>
+
+<script src="../assets/medicao.js?v=8" defer></script>
+<script src="../assets/calculadora-aparelhos.js?v=3" defer></script>
+<script src="../assets/calculadora.js?v=4" defer></script>
+</body>
+</html>
