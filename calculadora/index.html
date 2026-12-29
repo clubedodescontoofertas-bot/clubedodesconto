@@ -21,7 +21,7 @@
 <link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(()=>{const d=document.documentElement,m=matchMedia('(min-width:981px)'),f=()=>d.style.setProperty('--escala',m.matches?Math.min(1,d.clientWidth/1366):1);d.classList.add('js');f();addEventListener('resize',f)})()</script>
 <link rel="stylesheet" href="../assets/estilo.css?v=9">
-<link rel="stylesheet" href="../assets/calculadora.css?v=5">
+<link rel="stylesheet" href="../assets/calculadora.css?v=6">
 </head>
 <body>
 
@@ -38,12 +38,13 @@
   <symbol id="i-outros" viewBox="0 0 24 24"><rect x="6" y="2.800" width="12" height="18.400" rx="2.200"/><path d="M6 9.500h12M9 5.800v1.200M9 12.500v2.500"/></symbol>
 </svg>
 
+<div class="fundo" aria-hidden="true"><div class="pattern"></div></div>
+
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
   <a href="/" class="topo-logo"><img src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto, página inicial"></a>
   <div class="topo-acoes">
-    <a class="topo-entrar" href="https://redirecionador.buboflow.com.br/to/clubedodesconto"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar<span class="so-grande"> grátis</span></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-texto">Menu</span><span class="menu-icone" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <nav class="menu" id="menu" aria-label="Páginas do Clube do Desconto" hidden>
       <a href="/"><img src="/assets/img/p-tv.webp" alt="" loading="lazy"><span><b>Grupo VIP de ofertas</b><small>Ofertas de tudo, todo dia</small></span></a>
@@ -54,7 +55,6 @@
 
 <main id="conteudo">
 <section class="calc-secao" id="inicio">
-  <div class="pattern" aria-hidden="true"></div>
   <div class="calc-titulo">
     <h1>Calculadora de BTUs</h1>
     <p>Descubra em 4 passos a potência certa do <span class="junto">ar-condicionado</span> para o seu ambiente.</p>
@@ -142,7 +142,7 @@
     <ul></ul>
   </div>
   <div class="opcoes-grupo">
-    <div><h3>Não achou o que queria?</h3><p>Peça no grupo o modelo que você quer. A gente procura o menor preço e o cupom para você.</p></div>
+    <div><h3>Não achou o que queria?</h3><p>Entre grátis no nosso grupo VIP de promoções e acompanhe as melhores ofertas diariamente.</p></div>
     <a class="botao" href="https://redirecionador.buboflow.com.br/to/clubedodesconto"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar no grupo grátis</span></a>
   </div>
 </section>
@@ -159,6 +159,6 @@
 
 <script src="../assets/medicao.js?v=8" defer></script>
 <script src="../assets/calculadora-aparelhos.js?v=3" defer></script>
-<script src="../assets/calculadora.js?v=4" defer></script>
+<script src="../assets/calculadora.js?v=5" defer></script>
 </body>
 </html>

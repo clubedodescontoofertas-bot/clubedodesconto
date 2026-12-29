@@ -91,7 +91,8 @@
     const li = document.createElement('li');
     li.innerHTML = `${a.gasto ? `<p class="ap-gasto">Gasta aproximadamente <b>R$ ${numero(a.gasto)} por mês</b></p>` : ''}
       <div class="ap-foto"><img alt=""></div><h3></h3><a class="botao" target="_blank" rel="sponsored noopener">Ver oferta</a>`;
-    $('h3', li).textContent = a.nome;
+    /* cada palavra num trecho que não quebra, para "Hi-Efficiency" não se partir no hífen */
+    a.nome.split(' ').forEach((p, i) => { const s = document.createElement('span'); s.className = 'junto'; s.textContent = p; $('h3', li).append(i ? ' ' : '', s); });
     $('img', li).src = '../assets/img/ar/' + a.foto;
     const l = $('a', li); l.href = a.link; l.setAttribute('aria-label', `Ver oferta: ${a.nome}`);
     return li;
@@ -107,7 +108,7 @@
     /* do que gasta menos para o que gasta mais */
     const lista = (window.APARELHOS?.[potencia] || []).filter(a => a.link).sort((a, b) => (a.gasto || Infinity) - (b.gasto || Infinity) || 0);
     $('.opcoes-lista').hidden = ver.hidden = !lista.length;
-    $('.opcoes-sub').textContent = `Ar-condicionado de ${numero(potencia || total)} BTUs para o seu ambiente de ${numero(v.largura * v.comprimento)} m².`;
+    $('.opcoes-sub').textContent = `Modelos de ${numero(potencia || total)} BTUs para o seu ambiente de ${numero(v.largura * v.comprimento)} m².`;
     $('.opcoes ul').replaceChildren(...lista.map(cartao));
     $('.opcoes-grupo h3').textContent = lista.length ? 'Não achou o que queria?' : potencia ? `Procurando um de ${numero(potencia)} BTUs?` : 'Procurando aparelhos maiores?';
   }

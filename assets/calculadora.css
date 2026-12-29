@@ -1,16 +1,22 @@
 /* Calculadora de BTUs: um cartão branco com o ambiente desenhado de um lado e as etapas do outro */
 /* textos um pouco menores que no resto do site; o cabeçalho continua igual ao das outras páginas */
 html{font-size:92%}
-.topo{font-size:16px}
-.topo .topo-entrar,.topo .menu-botao{font-size:16px}
-.calc-secao{padding:50px var(--margem) clamp(40px,4*var(--vw),56px)}
-.calc-titulo{position:relative;text-align:center;margin-bottom:clamp(20px,2*var(--vw),26px)}
+.topo{font-size:16px;padding-top:44px}
+.topo .menu-botao{font-size:16px}
+.topo .topo-logo img{width:256px}
+/* os triângulos da marca atrás da página toda, do topo ao rodapé */
+body{position:relative}
+.fundo{position:absolute;inset:0 calc(-1*var(--sobra,0px));overflow:clip;pointer-events:none}
+.fundo .pattern{inset:-225px -194px}
+.rodape{position:relative;background:none;padding-top:clamp(36px,4*var(--vw),56px)}
+.calc-secao{padding:56px var(--margem) clamp(40px,4*var(--vw),56px)}
+.calc-titulo{position:relative;text-align:center;margin-bottom:clamp(22px,2.2*var(--vw),30px)}
 .calc-titulo h1{font-size:clamp(2.05rem,1.4rem + 2.4*var(--vw),3.5rem)}
-.calc-titulo p{font-weight:600;font-size:clamp(1.1rem,1rem + .4*var(--vw),1.35rem);line-height:1.3;max-width:44em;margin:.7em auto 0}
+.calc-titulo p{font-weight:600;font-size:clamp(1.1rem,1rem + .4*var(--vw),1.35rem);line-height:1.3;max-width:44em;margin:1.15em auto 0}
 .calc-aviso{position:relative;text-align:center;font-weight:700}
 html:not(.js) .calc{display:none}
 
-.calc{position:relative;display:grid;grid-template-columns:.86fr 1fr;max-width:1120px;min-height:576px;margin-inline:auto;overflow:clip;background:#fff;color:var(--texto);border-radius:56px 14px 56px 56px;box-shadow:0 34px 60px -30px rgba(0,35,80,.6),0 10px 22px -12px rgba(0,35,80,.35);scroll-margin-top:14px}
+.calc{position:relative;display:grid;grid-template-columns:.86fr 1fr;max-width:1120px;min-height:552px;margin-inline:auto;overflow:clip;background:#fff;color:var(--texto);border-radius:56px 14px 56px 56px;box-shadow:0 34px 60px -30px rgba(0,35,80,.6),0 10px 22px -12px rgba(0,35,80,.35);scroll-margin-top:14px}
 .calc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .calc button,.calc input{font:inherit;color:inherit}
 .calc fieldset{border:0;padding:0;margin:0;min-width:0}
@@ -115,31 +121,34 @@ html:not(.js) .calc{display:none}
 .resultado-nota{max-width:26em;margin:.6em auto 0;text-wrap:balance;font-size:1.05rem;line-height:1.35}
 .resultado-nota:empty{display:none}
 
-/* aparelhos sugeridos */
-.opcoes{padding:clamp(24px,3*var(--vw),40px) var(--margem) clamp(56px,6*var(--vw),84px);scroll-margin-top:0;animation:sobe .7s var(--sai)}
+/* aparelhos sugeridos: um painel só, com os modelos separados por uma linha fina */
+.opcoes{padding:clamp(20px,2*var(--vw),28px) var(--margem) clamp(28px,3*var(--vw),44px);animation:sobe .7s var(--sai)}
 .opcoes[hidden]{display:none}
 @keyframes sobe{from{opacity:0;transform:translateY(40px)}}
 .opcoes>*{max-width:1120px;margin-inline:auto}
-.opcoes h2{font-size:clamp(1.95rem,1.4rem + 1.9*var(--vw),3rem)}
-.opcoes-sub{font-weight:600;font-size:clamp(1.1rem,1rem + .3*var(--vw),1.25rem);line-height:1.35;margin-top:.5em}
-.opcoes ul{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.opcoes li{display:flex;flex-direction:column;padding:22px;background:#fff;color:var(--texto);border-radius:36px 12px 36px 36px;box-shadow:0 24px 40px -26px rgba(0,35,80,.6)}
-.ap-gasto{margin-bottom:16px;padding:.6em 1em;border-radius:99px;background:#00813a;color:#fff;font-weight:600;font-size:1rem;line-height:1.25;text-align:center;text-wrap:balance}
+.opcoes h2{font-size:clamp(1.85rem,1.4rem + 1.5*var(--vw),2.6rem)}
+.opcoes-sub{font-weight:600;font-size:clamp(1.1rem,1rem + .3*var(--vw),1.25rem);line-height:1.35;margin-top:.4em}
+.opcoes ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:22px;padding:30px 0;background:#fff;color:var(--texto);border-radius:44px 14px 44px 44px;box-shadow:0 30px 50px -30px rgba(0,35,80,.6)}
+.opcoes li{display:grid;justify-items:center;align-content:end;padding-inline:30px;text-align:center}
+.opcoes li+li{border-left:1px solid #d5ecfb}
+.ap-gasto{padding:.4em .95em;border-radius:99px;background:#d8f8e2;color:#00612b;font-weight:600;font-size:1rem;line-height:1.25;text-wrap:balance}
 .ap-gasto b{font-weight:900;white-space:nowrap}
-.ap-foto{position:relative;aspect-ratio:3/2;margin-bottom:18px}
-.ap-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.opcoes h3{margin:0 0 .8em;font-size:1.3rem}
-.opcoes li .botao{margin-top:auto;color:#fff}
-.opcoes-grupo{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:44px}
+.ap-foto{display:grid;place-items:center;width:100%;height:150px;margin:16px 0 14px}
+.ap-foto img{max-width:230px;width:100%;height:150px;object-fit:contain}
+.opcoes h3{font-weight:900;font-size:1.3rem;letter-spacing:-.02em}
+.opcoes li .botao,.calc-ver{white-space:nowrap}
+.opcoes li .botao{margin-top:14px;padding:.75em 1.9em;color:#fff;font-size:1.1rem}
+.opcoes-grupo{display:flex;align-items:center;justify-content:space-between;gap:18px 40px;margin-top:36px}
 .opcoes-lista[hidden]+.opcoes-grupo{margin-top:0}
-.opcoes-grupo h3{margin:0 0 .3em;font-size:clamp(1.5rem,1.3rem + .6*var(--vw),1.9rem);font-weight:900}
-.opcoes-grupo p{max-width:34em;line-height:1.4}
+.opcoes-grupo h3{margin:0 0 .3em;font-size:clamp(1.5rem,1.3rem + .6*var(--vw),1.9rem)}
+.opcoes-grupo p{max-width:34em;line-height:1.4;text-wrap:balance}
 .opcoes-grupo .botao{flex:none;color:#fff;font-weight:900}
 
 @media (max-width:980px){
   .calc{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-width:620px;min-height:0;border-radius:40px 12px 40px 40px}
-  .calc-secao{padding-top:96px}
-  .topo .topo-entrar{font-size:15px}
+  .topo{padding-top:28px}
+  .topo .topo-logo img{width:178px}
+  .calc-secao{padding-top:116px}
   .palco{height:212px;padding:42px 34px 16px 52px}
   .comodo{border-width:6px}
   .medida-l{bottom:calc(100% + 12px)}.medida-c{right:calc(100% + 12px)}
@@ -152,16 +161,26 @@ html:not(.js) .calc{display:none}
   .progresso{margin-bottom:22px}
   .progresso li{flex:0 1 auto}
   .pronto .fichas{display:none}
-  .opcoes ul{grid-template-columns:1fr;max-width:620px;margin-inline:auto;gap:14px}
   .opcoes>*{max-width:620px}
-  /* no celular o cartão fica deitado: foto de um lado, nome e botão do outro */
-  .opcoes li{display:grid;grid-template-columns:38% 1fr;column-gap:18px;align-items:start;padding:16px;border-radius:30px 10px 30px 30px}
-  .ap-gasto{grid-column:1/-1;margin-bottom:14px}
-  .ap-foto{grid-row:span 2;aspect-ratio:auto;height:100%;min-height:140px;margin:0}
-  .opcoes li h3{font-size:1.2rem}
-  .opcoes li .botao{align-self:end;padding-inline:1em}
-  .opcoes-grupo{flex-direction:column;align-items:stretch;margin-top:36px}
-  .rodape{padding-bottom:clamp(52px,6*var(--vw),84px)}
+  .opcoes ul{grid-auto-flow:row;padding:4px 22px;margin-top:18px;border-radius:36px 12px 36px 36px}
+  /* foto de um lado; do outro, nome e botão juntos */
+  .opcoes li{grid-template:"gasto gasto" auto "foto nome" 1fr "foto botao" 1fr/minmax(0,128px) 1fr;column-gap:20px;justify-items:start;align-content:center;padding:20px 0;text-align:left}
+  .opcoes li+li{border-left:0;border-top:1px solid #d5ecfb}
+  .ap-gasto{grid-area:gasto;margin-bottom:12px;font-size:.95rem}
+  .ap-foto{grid-area:foto;height:96px;margin:0}
+  .ap-foto img{height:96px}
+  .opcoes li h3{grid-area:nome;align-self:end;font-size:1.2rem}
+  .opcoes li .botao{grid-area:botao;align-self:start;margin-top:10px;padding:.7em 1.5em;font-size:1.05rem}
+  .opcoes-grupo{flex-direction:column;align-items:stretch;margin-top:30px}
+  .calc-titulo p{margin-top:.7em}
+  .rodape{padding-bottom:52px}
+}
+@media (min-width:600px) and (max-width:980px){
+  .opcoes li{grid-template:"foto gasto botao" auto "foto nome botao" auto/128px 1fr auto;row-gap:10px}
+  .ap-gasto{margin:0;align-self:end;white-space:nowrap;font-size:.92rem}
+  .opcoes li h3{align-self:start}
+  .opcoes li h3:first-of-type:nth-child(2){align-self:center;grid-row:1/3}
+  .opcoes li .botao{align-self:center;margin:0}
 }
 @media (max-width:420px){
   .contadores{gap:18px 12px}
@@ -172,6 +191,10 @@ html:not(.js) .calc{display:none}
   .progresso li+li::before{width:26px}
 }
 @media (max-width:340px){
+  .opcoes ul{padding-inline:18px}
+  .opcoes li{grid-template-columns:104px 1fr;column-gap:16px}
+  .opcoes li .botao{padding-inline:1.2em}
+  .calc-ver{padding-inline:.6em}
   .contador label svg{display:none}
   .painel{padding-inline:16px}
   .contador-linha{grid-template-columns:44px 1fr 44px;height:44px}
