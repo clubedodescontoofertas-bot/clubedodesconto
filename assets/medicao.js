@@ -18,7 +18,7 @@
   fbq('set', 'autoConfig', false, PIXEL); /* não coleta sozinho textos e outros botões da página */
   fbq('init', PIXEL);
   fbq('track', 'PageView');
-  const p = location.pathname, pagina = p.startsWith('/perfumes') ? 'perfumes' : p.startsWith('/pets') ? 'pets' : p.startsWith('/calculadora') ? 'calculadora' : 'principal';
+  const p = location.pathname, pagina = p.startsWith('/perfumes') ? 'perfumes' : p.startsWith('/pets') ? 'pets' : p.startsWith('/calculadora') ? 'calculadora' : p.startsWith('/consumo-ar') ? 'consumo-ar' : 'principal';
 
   /* "Lead" conta uma vez por visita; "CliqueWhatsApp" conta todo clique e diz qual botão foi */
   let contou = false;

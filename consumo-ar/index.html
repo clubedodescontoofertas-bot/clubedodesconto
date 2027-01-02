@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de consumo do ar-condicionado | Clube do Desconto</title>
+<meta name="description" content="Calcule quanto o ar-condicionado gasta por mês na conta de luz, com o consumo da tabela do Inmetro e a tarifa da sua região.">
+<link rel="canonical" href="https://clubedodesconto.pro/consumo-ar/">
+<meta name="theme-color" content="#05a3ff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://clubedodesconto.pro/consumo-ar/">
+<meta property="og:title" content="Quanto o ar-condicionado gasta por mês?">
+<meta property="og:description" content="Coloque o consumo do aparelho e descubra quanto ele pesa na conta de luz.">
+<meta property="og:image" content="https://clubedodesconto.pro/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icone-180.png">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>(()=>{const d=document.documentElement,m=matchMedia('(min-width:981px)'),f=()=>d.style.setProperty('--escala',m.matches?Math.min(1,d.clientWidth/1366):1);d.classList.add('js');f();addEventListener('resize',f)})()</script>
+<link rel="stylesheet" href="../assets/estilo.css?v=9">
+<link rel="stylesheet" href="../assets/calculadora.css?v=6">
+<link rel="stylesheet" href="../assets/consumo.css?v=4">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<div class="fundo" aria-hidden="true"><div class="pattern"></div></div>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="/" class="topo-logo"><img src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto, página inicial"></a>
+  <div class="topo-acoes">
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-texto">Menu</span><span class="menu-icone" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="menu" id="menu" aria-label="Páginas do Clube do Desconto" hidden>
+      <a href="/"><img src="/assets/img/p-tv.webp" alt="" loading="lazy"><span><b>Grupo VIP de ofertas</b><small>Ofertas de tudo, todo dia</small></span></a>
+      <a href="/calculadora/"><img src="/assets/img/icone-ar.svg" alt="" loading="lazy"><span><b>Calculadora de BTUs</b><small>Descubra o ar-condicionado ideal</small></span></a>
+      <a href="/consumo-ar/" aria-current="page"><img src="/assets/img/icone-consumo.svg" alt="" loading="lazy"><span><b>Calculadora de consumo</b><small>Quanto o ar pesa na conta de luz</small></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="calc-secao" id="inicio">
+  <div class="calc-titulo">
+    <h1>Calculadora de consumo</h1>
+    <p>Descubra quanto o <span class="junto">ar-condicionado</span> pesa na sua conta de luz.</p>
+  </div>
+  <noscript><p class="calc-aviso">Para usar a calculadora, ative o JavaScript do navegador.</p></noscript>
+
+  <form class="calc consumo" novalidate>
+    <div class="painel">
+      <fieldset class="modo">
+        <legend>O que você quer saber?</legend>
+        <div>
+          <label><input type="radio" name="modo" value="mes" checked><span>Gasto por mês</span></label>
+          <label><input type="radio" name="modo" value="hora"><span>Gasto por hora de uso</span></label>
+        </div>
+      </fieldset>
+      <div class="campos">
+        <div class="campo">
+          <label for="c-consumo">Consumo do aparelho</label>
+          <div class="campo-linha"><input id="c-consumo" type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="Digite aqui" aria-describedby="d-consumo e-consumo"><span>kWh por ano</span></div>
+          <p class="campo-dica" id="d-consumo">Está na etiqueta do Inmetro. Se não souber, <a href="#modelos">escolha um modelo</a>.</p>
+          <p class="calc-erro" id="e-consumo" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="c-tarifa">Tarifa de energia</label>
+          <div class="campo-linha"><span>R$</span><input id="c-tarifa" type="text" inputmode="decimal" autocomplete="off" maxlength="6" value="1,00" aria-describedby="d-tarifa e-tarifa"><span>por kWh</span></div>
+          <p class="campo-dica" id="d-tarifa">R$&nbsp;1,00 é só um exemplo. Para achar a sua, divida o total da conta de luz pelos kWh consumidos.</p>
+          <p class="calc-erro" id="e-tarifa" role="alert"></p>
+        </div>
+        <div class="contador so-mes" data-campo="horas" data-min="1" data-max="24" data-rotulo="Horas por dia"></div>
+        <div class="contador so-mes" data-campo="dias" data-min="1" data-max="31" data-rotulo="Dias por mês"></div>
+      </div>
+      <div class="consumo-acoes">
+        <button class="botao" type="submit">Calcular</button>
+        <button class="como" type="button" aria-haspopup="dialog">Como funciona o cálculo?</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="modelos" id="modelos">
+  <h2>Principais modelos</h2>
+  <p class="opcoes-sub">Escolha a potência para ver o consumo de cada um na tabela do Inmetro.</p>
+  <div class="potencias" role="group" aria-label="Potência do ar-condicionado"></div>
+  <ul hidden></ul>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <div class="caixa duvidas-grade">
+    <h2>Perguntas frequentes</h2>
+    <div>
+      <details name="duvida" open><summary>Como o gasto por mês é calculado?</summary><div>
+        <p>Veja o passo a passo com um aparelho de 520&nbsp;kWh por ano e tarifa de R$&nbsp;1,00:</p>
+        <ol class="etapas-conta">
+          <li><b class="etapa-n">1ª etapa</b><p>Divida o consumo anual da etiqueta por 2.080. Esse é o consumo em uma hora.</p><p class="formula">520 ÷ 2.080 = <b>0,25&nbsp;kWh</b></p></li>
+          <li><b class="etapa-n">2ª etapa</b><p>Multiplique pela tarifa de energia. Esse é o preço de uma hora.</p><p class="formula">0,25 × R$&nbsp;1,00 = <b>R$&nbsp;0,25</b></p></li>
+          <li><b class="etapa-n">3ª etapa</b><p>Multiplique pelas horas de uso por dia. Esse é o preço de um dia.</p><p class="formula">R$&nbsp;0,25 × 8 horas = <b>R$&nbsp;2,00</b></p></li>
+          <li><b class="etapa-n">4ª etapa</b><p>Multiplique pelos dias de uso no mês. Esse é o gasto do mês.</p><p class="formula">R$&nbsp;2,00 × 30 dias = <b>R$&nbsp;60,00</b></p></li>
+        </ol></div></details>
+      <details name="duvida"><summary>E o gasto por hora de uso?</summary><div>
+        <p>São só as duas primeiras etapas, porque as horas e os dias não entram na conta. Com o mesmo aparelho:</p>
+        <ol class="etapas-conta">
+          <li><b class="etapa-n">1ª etapa</b><p>Divida o consumo anual da etiqueta por 2.080. Esse é o consumo em uma hora.</p><p class="formula">520 ÷ 2.080 = <b>0,25&nbsp;kWh</b></p></li>
+          <li><b class="etapa-n">2ª etapa</b><p>Multiplique pela tarifa de energia. Esse já é o gasto por hora de uso.</p><p class="formula">0,25 × R$&nbsp;1,00 = <b>R$&nbsp;0,25</b></p></li>
+        </ol></div></details>
+      <details name="duvida"><summary>Por que dividir por 2.080?</summary><div>
+        <p>Porque esse é o número de horas de uso por ano que o Inmetro considera na etiqueta atual. Se o aparelho consome 520&nbsp;kWh em 2.080&nbsp;horas, ele consome 0,25&nbsp;kWh em uma hora.</p>
+        <p>Essas 2.080&nbsp;horas equivalem a cerca de 5&nbsp;horas e 40&nbsp;minutos por dia, o ano todo. Como cada casa usa de um jeito, voltamos para o consumo de uma hora e refazemos a conta com o seu tempo de uso.</p></div></details>
+      <details name="duvida"><summary>Onde encontro o consumo do meu aparelho?</summary><div>
+        <p>Na etiqueta do Inmetro colada no aparelho ou na página do produto, com o valor em kWh por ano. Se não achar, veja os <a href="#modelos">principais modelos</a>.</p></div></details>
+      <details name="duvida"><summary>Como descubro a minha tarifa de energia?</summary><div>
+        <p>Pegue a conta de luz e divida o valor total pelos kWh consumidos no mês. Uma conta de R$&nbsp;200,00 com 200&nbsp;kWh, por exemplo, dá R$&nbsp;1,00 por kWh.</p>
+        <p>Esse valor já inclui os impostos e as taxas que vêm na conta.</p></div></details>
+      <details name="duvida"><summary>A minha etiqueta mostra kWh por mês. Posso usar?</summary><div>
+        <p>Não nesta calculadora. As etiquetas antigas consideravam só 30&nbsp;horas de uso por mês e testavam o aparelho de outro jeito, então o resultado sairia errado.</p></div></details>
+      <details name="duvida"><summary>O valor vai ser igual ao da minha conta?</summary><div>
+        <p>Não exatamente, porque é uma estimativa. O gasto real muda com o calor da sua cidade, a temperatura escolhida, o tamanho do ambiente e o sol que bate nele.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="modelos convite">
+  <div class="opcoes-grupo">
+    <div><h3>Vai comprar um ar?</h3><p>Entre grátis no nosso grupo VIP de promoções e acompanhe as melhores ofertas diariamente.</p></div>
+    <a class="botao" href="https://redirecionador.buboflow.com.br/to/clubedodesconto"><svg aria-hidden="true"><use href="#zap"/></svg><span>Entrar no grupo grátis</span></a>
+  </div>
+</section>
+
+<dialog class="explica resposta" aria-labelledby="resposta-t">
+  <button class="explica-x" type="button" aria-label="Fechar">×</button>
+  <!-- ar ligado, relógio com as horas de uso e medidor com o consumo: mudam com os campos -->
+  <div class="cena" aria-hidden="true"></div>
+  <div class="resposta-lado">
+  <div class="conta-sombra"><div class="papel">
+    <h2 class="papel-topo" id="resposta-t"></h2>
+    <p class="papel-modelo" hidden></p>
+    <p class="papel-valor"></p><p class="papel-mes"></p>
+    <dl></dl>
+  </div></div>
+  <p class="calc-nota">O valor é uma estimativa. O gasto real muda com o calor, a temperatura escolhida e o tamanho do ambiente.</p>
+  <button class="botao fechar" type="button">Fazer outro cálculo</button>
+  <button class="como" type="button" aria-haspopup="dialog">Como funciona o cálculo?</button>
+  </div>
+</dialog>
+
+<dialog class="explica conta-passos" aria-labelledby="explica-t">
+  <button class="explica-x" type="button" aria-label="Fechar">×</button>
+  <h2 id="explica-t">Como funciona o cálculo</h2>
+  <p class="explica-sub"></p>
+  <ol></ol>
+  <p class="explica-nota">Os valores de cada passo aparecem arredondados. Confira se a etiqueta mostra o consumo em <b>kWh por ano</b>. As antigas mostram por mês e usam outra conta, então não servem aqui.</p>
+  <button class="botao fechar" type="button">Entendi</button>
+</dialog>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <img loading="lazy" src="../assets/img/logo-invertido.svg" width="780" height="232" alt="Clube do Desconto">
+    <p class="rodape-lema">Feito para o seu bolso.</p>
+    <p><a href="/">Ver ofertas de todos os produtos</a></p>
+    <p>O Clube do Desconto divulga ofertas de lojas parceiras. Preço, estoque, pagamento e entrega são de responsabilidade de cada loja. As marcas citadas pertencem aos seus donos.</p>
+  </div>
+</footer>
+
+<script src="../assets/medicao.js?v=9" defer></script>
+<script src="../assets/consumo-modelos.js?v=2" defer></script>
+<script src="../assets/consumo.js?v=4" defer></script>
+</body>
+</html>

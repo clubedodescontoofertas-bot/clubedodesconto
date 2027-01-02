@@ -1,0 +1,188 @@
+/* Calculadora de consumo: usa a base de calculadora.css */
+.consumo{grid-template-columns:1fr;min-height:0}
+.consumo .painel{gap:28px;padding:40px 56px 42px}
+
+/* ilustração, no pop-up do resultado */
+.cena{display:grid;place-items:center;padding:28px 12px 28px 36px;overflow:clip}
+.cena svg{width:100%;height:auto;max-width:380px;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.cena .deitado{display:none}
+.cena .tr{stroke:#1f201f;stroke-width:7}
+.cena .tr:not([fill]){fill:none}
+.cena .fino{stroke-width:4}
+.cena .az{stroke:var(--azul-marca);stroke-width:6}
+.cena .fatia{fill:#8fd4ff}
+.cena .ponteiro{stroke-width:6;transition:transform .5s var(--sai)}
+.cena .fio{stroke-width:6;fill:none}
+.cena .corrente{fill:none;stroke:#ffc400;stroke-width:6;stroke-dasharray:.07 .18;animation:corrente 1.6s linear infinite}
+@keyframes corrente{from{stroke-dashoffset:.25}to{stroke-dashoffset:0}}
+.cena .sopro path{fill:none;stroke:var(--azul-marca);stroke-width:7;stroke-dasharray:.42 .58;opacity:.6;animation:vento 1.9s linear infinite}
+.cena .sopro path:nth-child(2){animation-delay:-.7s}.cena .sopro path:nth-child(3){animation-delay:-1.3s}
+.cena .marca{animation:disco var(--giro,5s) linear infinite}
+@keyframes disco{0%{transform:translateX(-34px);opacity:0}12%,88%{opacity:1}100%{transform:translateX(34px);opacity:0}}
+.cena text{text-anchor:middle;font-weight:900;fill:#1f201f}
+.cena .digitos{fill:#fff;font-size:27px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cena .rotulo{font-size:19px;letter-spacing:-.01em}
+.modo legend{padding:0;margin-bottom:12px;font-weight:900;font-size:clamp(1.55rem,1.3rem + .9*var(--vw),2.1rem);line-height:1.08;letter-spacing:-.03em}
+.modo div{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:99px;background:#e6f5ff}
+.modo label{position:relative;cursor:pointer}
+.modo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.modo span{display:grid;place-items:center;min-height:54px;padding:.4em .8em;border-radius:99px;font-weight:700;font-size:1.15rem;line-height:1.15;text-align:center;text-wrap:balance;transition:background .25s,color .25s}
+.modo label:hover span{background:#d0eaff}
+.modo :checked+span,.modo label:hover :checked+span{background:var(--texto);color:#fff}
+.modo :focus-visible+span{outline:3px solid var(--azul-marca);outline-offset:3px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;align-items:start}
+.consumo-acoes{display:flex;gap:14px}
+.consumo .consumo-acoes .botao{flex:1;color:#fff;min-height:62px;border:0;font-weight:900;font-size:1.3rem;cursor:pointer}
+.campo label,.consumo .contador label{display:block;margin-bottom:9px;font-weight:900;font-size:1.2rem;line-height:1.2;letter-spacing:-.01em}
+.campo-linha{display:flex;align-items:center;gap:10px;height:62px;padding:0 24px;border-radius:99px;background:#e6f5ff}
+.campo-linha:focus-within{outline:3px solid var(--azul-marca);outline-offset:2px}
+.campo-linha:has([aria-invalid=true]){outline:3px solid #c0231c;outline-offset:2px}
+.campo-linha span{flex:none;font-weight:600;font-size:1.1rem;color:#4c504c}
+.campo-linha input{flex:1;width:100%;min-width:0;border:0;outline:0;background:none;font-weight:900;font-size:1.55rem}
+.campo-linha input::placeholder{color:#5f7482;opacity:1;font-weight:600;font-size:1.15rem}
+.campo-dica{margin-top:9px;font-size:1rem;line-height:1.35;color:#4c504c;text-wrap:pretty}
+.campo-dica a{color:#00619c;font-weight:700;text-underline-offset:.15em}
+.campo .calc-erro{margin-top:6px}
+
+/* o resultado sai como uma conta de papel, num pop-up */
+.conta-sombra{width:100%;filter:drop-shadow(0 18px 18px rgba(0,60,110,.2))}
+.papel{padding:30px 30px 44px;background:#fff;border-radius:28px 8px 0 0;text-align:center;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%}
+.papel-topo{font-weight:700;font-size:1.1rem;line-height:1.25}
+.papel-modelo{margin-top:.25em;font-weight:600;font-size:1rem;line-height:1.3;color:#4c504c}
+.papel-valor{margin-top:.16em;font-weight:900;font-size:clamp(3rem,2.3rem + 2.4*var(--vw),4.3rem);line-height:1;letter-spacing:-.05em;color:var(--azul-marca);white-space:nowrap}
+.papel-mes{margin-top:.5em;font-weight:600;font-size:1.1rem;line-height:1.3;text-wrap:balance}
+.papel dl{display:grid;gap:11px;margin-top:22px;padding-top:20px;border-top:2px dashed #b9d9ec;font-size:1.05rem;line-height:1.2}
+.papel dl div{display:flex;justify-content:space-between;gap:16px}
+.papel dd{margin:0;font-weight:900;white-space:nowrap}
+.como{min-height:62px;padding:0 1.6em;border:0;border-radius:99px;background:none;box-shadow:inset 0 0 0 2px #b9d9ec;color:var(--texto);font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;transition:background .2s}
+.consumo .como{font-weight:700;font-size:1.1rem}
+.como:hover{background:#e6f5ff}
+.explica.resposta{width:min(860px,calc(100vw - 32px));padding:0;background:#dff2ff;text-align:center}
+.resposta[open]{display:grid;grid-template-columns:1fr 1.05fr}
+.resposta-lado{padding:68px 36px 26px 24px}
+.resposta .papel-topo{font-size:1.25rem;line-height:1.2;letter-spacing:-.02em;padding:0}
+.resposta .papel-valor{font-size:4rem}
+.resposta .explica-x{top:16px;right:18px;background:#fff}
+.resposta .calc-nota{margin-top:20px}
+.resposta .botao{width:100%;min-height:56px;margin-top:18px;border:0;font-weight:900;cursor:pointer}
+.resposta .como{min-height:48px;margin-top:8px;box-shadow:none;text-decoration:underline;text-underline-offset:.2em}
+.resposta .como:hover{background:#cbe8fd}
+.explica[open]{animation:chega .35s var(--sai)}
+@keyframes chega{from{opacity:0;transform:translateY(24px)}}
+
+/* perguntas frequentes: o mesmo visual da página principal */
+.duvidas{position:relative;padding:clamp(28px,3*var(--vw),44px) var(--margem) clamp(24px,2*var(--vw),32px)}
+.duvidas .caixa{max-width:1120px;margin-inline:auto;padding-inline:0}
+.duvidas h2{font-size:clamp(1.85rem,1.4rem + 1.5*var(--vw),2.6rem)}
+.duvidas details>div{padding-bottom:24px}
+.duvidas details p{padding:0;max-width:36em;text-wrap:pretty}
+.duvidas details p+p{margin-top:.7em}
+.etapas-conta{display:grid;gap:20px;margin-top:18px}
+.etapas-conta li{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:start}
+.etapa-n{grid-row:1/3;width:5.5em;padding:.5em 0;border-radius:20px 6px 20px 20px;background:var(--texto);color:#fff;font-weight:900;font-size:1.05rem;line-height:1.2;text-align:center;white-space:nowrap}
+.duvidas details .etapas-conta p+p{margin:0}
+.duvidas details .formula{width:fit-content;padding:.35em .9em;border-radius:16px;background:#fff;color:var(--texto);line-height:1.3}
+.formula b{font-weight:900;white-space:nowrap}
+.convite .opcoes-grupo{margin-top:0}
+
+/* principais modelos */
+button.botao{font-family:inherit}
+.modelos .opcoes-grupo h3{font-weight:900;letter-spacing:-.02em}
+.modelos{position:relative;padding:clamp(20px,2*var(--vw),28px) var(--margem) clamp(28px,3*var(--vw),44px)}
+.modelos>*{max-width:1120px;margin-inline:auto}
+.modelos h2{font-size:clamp(1.85rem,1.4rem + 1.5*var(--vw),2.6rem)}
+.potencias{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+.potencias button{min-height:84px;padding:.4em;border:0;border-radius:34px 11px 34px 34px;background:#fff;color:var(--texto);font:inherit;font-weight:900;font-size:1.95rem;line-height:1;letter-spacing:-.03em;cursor:pointer;box-shadow:0 18px 30px -20px rgba(0,35,80,.6);transition:background .25s,color .25s,transform .3s var(--mola)}
+.potencias button:hover{transform:translateY(-3px)}
+.potencias small{font-size:.6em;letter-spacing:-.01em}
+.potencias [aria-pressed=true]{background:var(--texto);color:#fff}
+.modelos ul{display:grid;grid-template-columns:repeat(6,1fr);margin-top:16px;padding:26px 0;background:#fff;color:var(--texto);border-radius:44px 14px 44px 44px;box-shadow:0 30px 50px -30px rgba(0,35,80,.6);animation:sobe .5s var(--sai)}
+.modelos ul[hidden]{display:none}
+.modelos li{display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;padding-inline:12px;text-align:center}
+.modelos li+li{border-left:1px solid #d5ecfb}
+.mod-foto{display:grid;place-items:center;width:100%;height:118px;margin-bottom:12px}
+.mod-foto img{width:100%;max-width:158px;height:118px;object-fit:contain}
+.modelos li h3{align-self:center;font-weight:900;font-size:1.2rem;line-height:1.15;letter-spacing:-.02em}
+.mod-consumo{margin-top:8px;font-size:1rem;line-height:1.2}
+.mod-consumo b{font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
+.modelos li .botao{margin-top:14px;padding:.75em 1.3em;border:0;color:#fff;font-size:1.05rem;white-space:nowrap;cursor:pointer}
+
+/* explicação do cálculo */
+.explica{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:36px 40px 32px;border:0;background:#fff;color:var(--texto);border-radius:44px 14px 44px 44px;overflow:auto;overscroll-behavior:contain}
+.explica::backdrop{background:rgba(0,40,75,.6)}
+.explica h2{padding-right:48px;font-size:clamp(1.6rem,1.4rem + .8*var(--vw),2.1rem)}
+.explica-sub{margin-top:.5em;font-size:1.1rem;line-height:1.35}
+.explica ol{counter-reset:p;display:grid;gap:18px;margin-top:22px}
+.explica li{counter-increment:p;position:relative;padding-left:58px}
+.explica li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:42px;height:42px;border-radius:50% 13% 50% 50%;background:var(--azul-marca);color:#fff;font-weight:900;font-size:1.15rem}
+.explica h3{font-weight:900;font-size:1.2rem;line-height:1.2}
+.explica li p{margin-top:.2em;font-size:1.05rem;line-height:1.35}
+.explica .passo-conta{width:fit-content;margin-top:8px;padding:.45em .95em;border-radius:16px;background:#e6f5ff}
+.passo-conta b{font-weight:900;white-space:nowrap}
+.explica-nota{margin-top:22px;font-size:1rem;line-height:1.4;color:#4c504c}
+.conta-passos .fechar{width:100%;margin-top:20px;border:0;color:#fff;font-weight:900;cursor:pointer}
+.explica-x{position:absolute;right:22px;top:24px;display:grid;place-items:center;width:44px;height:44px;padding:0 0 3px;border:0;border-radius:50%;background:#e6f5ff;color:inherit;font:inherit;font-size:1.8rem;line-height:1;cursor:pointer}
+
+@media (max-width:980px){
+  .consumo .painel{gap:24px;padding:26px 22px 26px}
+  .resposta[open]{grid-template-columns:1fr}
+  .explica.resposta{width:min(440px,calc(100vw - 32px))}
+  .resposta-lado{padding:0 24px 18px}
+  .cena{padding:20px 64px 14px 24px}
+  .cena .em-pe{display:none}
+  .cena .deitado{display:block;max-width:420px}
+  .cena .rotulo{font-size:16.5px}
+  .campos{gap:22px 28px}
+  .campo{grid-column:1/-1}
+  .consumo-acoes{flex-direction:column;gap:10px}
+  .consumo .consumo-acoes .botao{flex:none;min-height:60px}
+  .como{min-height:54px}
+  .duvidas .caixa{max-width:620px;gap:18px}
+  .modelos>*{max-width:620px}
+  .potencias{gap:10px;margin-top:18px}
+  .potencias button{min-height:72px;font-size:1.5rem;border-radius:28px 9px 28px 28px}
+  .potencias small{display:block;margin-top:.25em}
+  .modelos ul{grid-template-columns:1fr;padding:4px 22px;border-radius:36px 12px 36px 36px}
+  .modelos li{grid-template:"foto nome" auto "foto consumo" auto "foto botao" auto/minmax(0,118px) 1fr;column-gap:20px;justify-items:start;align-content:center;padding:18px 0;text-align:left}
+  .modelos li+li{border-left:0;border-top:1px solid #d5ecfb}
+  .mod-foto{grid-area:foto;align-self:center;height:96px;margin:0}
+  .mod-foto img{height:96px}
+  .modelos li h3{grid-area:nome;align-self:end}
+  .mod-consumo{grid-area:consumo;margin-top:4px}
+  .modelos li .botao{grid-area:botao;margin-top:10px;padding:.65em 1.3em}
+  .explica{padding:28px 22px 24px;border-radius:36px 12px 36px 36px}
+  .explica li{padding-left:54px}
+}
+@media (min-width:600px) and (max-width:980px){
+  .modelos li{grid-template:"foto nome botao" auto "foto consumo botao" auto/128px 1fr auto}
+  .modelos li .botao{align-self:center;margin:0}
+}
+@media (max-width:420px){
+  .campo-linha{height:56px;padding:0 20px}
+  .campos{column-gap:12px}
+  .modo span{font-size:1.05rem;padding-inline:.5em}
+  .resposta-lado{padding-inline:20px}
+  .cena{padding-left:20px}
+  .etapas-conta li{grid-template-columns:1fr}
+  .etapa-n{grid-row:auto;justify-self:start}
+  .resposta .papel-valor{font-size:3.5rem}
+  .explica h2{font-size:1.45rem;padding-right:52px}
+  .explica-x{right:16px;top:20px}
+}
+@media (max-width:340px){
+  .modelos ul{padding-inline:18px}
+  .modelos li{grid-template-columns:92px 1fr;column-gap:14px}
+  .potencias button{font-size:1.3rem}
+  .papel{padding-inline:20px}
+  .resposta .como{padding:0;font-size:1rem;white-space:nowrap}
+  .cena{padding-right:72px}
+  .consumo .como{padding:0 1em;font-size:1rem;white-space:nowrap}
+  .resposta .papel-valor{font-size:3rem}
+  .consumo .contador-linha{grid-template-columns:38px 1fr 38px}
+  .consumo .contador-linha button{margin:3px}
+  .consumo .contador-linha input{padding:0;font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .modelos ul,.explica[open]{animation:none}
+  .cena path,.cena .marca{animation:none!important}
+  .potencias button,.como,.modo span{transition:none!important}}
